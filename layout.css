@@ -1,0 +1,54 @@
+.user-hidden { display: none !important; }
+.layout-slot { position: fixed; z-index: 5; transform-origin: top left; }
+.layout-slot-map { z-index: 1; pointer-events: none; }
+.layout-slot > .hud, .layout-slot > .hud-top, .layout-slot > .gps, .layout-slot > .route-map, .layout-slot > .clock-widget {
+  position: relative !important; top: auto !important; left: auto !important;
+  margin: 0 !important; transform: none !important; animation: none !important;
+  max-width: none;
+}
+.clock-widget { position:fixed; top:18px; left:18px; z-index:5; color:#fff; background:transparent; border:0; padding:0; font:600 28px/1.2 Arial,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap; text-shadow:0 2px 6px #0009; }
+.layout-editing *, .layout-editing *::before, .layout-editing *::after { animation:none !important; transition:none !important; }
+.layout-preview *, .layout-preview *::before, .layout-preview *::after { animation: none !important; transition: none !important; }
+
+:root {
+  --map-size: max(42px, min(calc(100vw - 28px), calc(100vh - 92px), 68vh, 590px));
+  --map-top: max(72px, calc(51vh - var(--map-size) / 2));
+  --hints-top: max(20px, calc(var(--map-top) - 60px));
+}
+
+[hidden] { display: none !important; }
+body {
+  min-height: 100vh;
+}
+
+.hud-row, .gps { top: var(--hints-top); }
+.route-map #routeMapImage { object-fit: contain; }
+.route-map #routeMapDemo { object-fit: cover; }
+
+.route-map-waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: radial-gradient(ellipse at center, #1d3448, #0e1a27);
+  color: #b7cde0;
+  font: 500 clamp(12px, 1.3vw, 18px) / 1.25 Arial, sans-serif;
+  text-align: center;
+}
+
+.route-map-demo-label {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #101b29e8;
+  color: #c4deee;
+  font: 500 11px / 1.2 Arial, sans-serif;
+}
+
+@media (max-width: 460px) {
+  .gps { top: 18px; right: 18px; left: auto; transform: none; }
+}

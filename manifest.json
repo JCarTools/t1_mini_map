@@ -1,0 +1,7 @@
+{
+  "id": "t1_mini_map",
+  "name": "T1 · Мини-карта",
+  "version": "2.1",
+  "entry": "index.html",
+  "settings": "settings.html"
+}

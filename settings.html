@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройки проекции T1</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header>
+    <button id="backButton" class="back-button" type="button" aria-label="Назад — закрыть настройки"><span aria-hidden="true">←</span> Назад</button>
+    <div class="header-title"><span class="eyebrow">T1</span><h1>Настройки проекции</h1></div>
+  </header>
+  <main>
+    <section class="preview-panel">
+      <div class="section-heading"><h2>Расположение элементов</h2><span id="previewSizeLabel">Предпросмотр · 1000 × 560</span></div>
+      <div class="mode-switch" role="group" aria-label="Режим расположения">
+        <button type="button" data-layout-mode="navigation" aria-pressed="true">С маршрутом</button>
+        <button type="button" data-layout-mode="radar" aria-pressed="false">Без маршрута</button>
+      </div>
+      <p id="modeHint">В предпросмотре видны подсказка о манёвре, камера, карта, GPS и часы.</p>
+      <p>Перетащите элемент мышью или пальцем. Размер и точное положение задаются справа.</p>
+      <fieldset class="preview-size">
+        <legend>Размер поля предпросмотра</legend>
+        <div class="preview-size-controls">
+          <label>Ширина, px<input id="previewWidth" type="number" step="1" inputmode="numeric" value="1000"></label>
+          <label>Высота, px<input id="previewHeight" type="number" step="1" inputmode="numeric" value="560"></label>
+          <button type="button" id="resetPreviewSize">Вернуть 1000 × 560</button>
+        </div>
+        <p id="previewSizeStatus" role="status" aria-live="polite"></p>
+      </fieldset>
+      <div id="previewArea"><div id="canvas"><iframe id="preview" src="index.html?preview=1" title="Предпросмотр проекции T1" tabindex="-1"></iframe><div id="handles"></div></div></div>
+      <p class="hint">Пока открыты настройки, на проекции и здесь показаны все виджеты выбранного режима, даже выключенные. Данные демонстрационные, часы показывают время устройства. После закрытия вернутся реальные данные и сохранённая видимость.</p>
+      <section class="presets" aria-labelledby="presetTitle">
+        <h2 id="presetTitle">Пресеты раскладки</h2>
+        <p>Каждый пресет хранит положение и размер виджетов в обоих режимах.</p>
+        <form id="presetForm" class="preset-controls">
+          <label>Название пресета<input id="presetName" type="text" maxlength="60" required></label>
+          <button type="submit">Сохранить текущую раскладку</button>
+        </form>
+        <div class="preset-controls">
+          <label>Доступные пресеты<select id="presetList" disabled></select></label>
+          <div class="preset-actions">
+            <button id="applyPreset" type="button" disabled>Применить</button>
+            <button id="deletePreset" type="button" class="preset-delete" disabled>Удалить</button>
+          </div>
+        </div>
+        <p id="presetStatus" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+    <aside>
+      <h2>Элементы</h2>
+      <p>Карта видна всегда. Её положение и размер общие для обоих режимов. У часов и GPS общие настройки, включая видимость. Шкала GPS появляется при получении сигнала.</p>
+      <div class="actions"><button id="showAll">Показать виджеты</button><button id="hideAll">Скрыть виджеты</button></div>
+      <p class="widget-list-hint">X и Y — положение в процентах от кадра. Размер в пикселях рассчитан для текущего поля предпросмотра.</p>
+      <div id="widgetList"></div>
+      <fieldset><legend id="selectedName">Навигация</legend>
+        <label>Размер <output id="scaleValue">100%</output><input id="scale" type="range" min="50" max="300" step="5" value="100"></label>
+        <div class="coordinates"><label>X, % экрана<input id="posX" type="number" min="0" max="100" step="0.1"></label><label>Y, % экрана<input id="posY" type="number" min="0" max="100" step="0.1"></label></div>
+        <button id="resetOne">Сбросить элемент</button>
+      </fieldset>
+      <button id="resetAll" class="reset">Сбросить текущий режим</button>
+      <p id="status" role="status" aria-live="polite">Изменения сохраняются автоматически</p>
+    </aside>
+  </main>
+  <script src="settings-store.js"></script><script src="settings.js"></script>
+</body>
+</html>
