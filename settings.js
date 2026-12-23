@@ -245,7 +245,12 @@
       option.textContent = 'Нет сохранённых пресетов';
       options.push(option);
     }
-    presetList.replaceChildren(...options);
+    if (presetList.replaceChildren) {
+      presetList.replaceChildren(...options);
+    } else {
+      presetList.textContent = '';
+      presetList.append(...options);
+    }
     presetList.value = presets.some(preset => preset.id === selectedId) ? selectedId : options[0].value;
     presetList.disabled = !presets.length;
     refreshPresetActions();
@@ -324,6 +329,7 @@
     previewWidth.value = String(width);
     previewHeight.value = String(height);
     $('previewSizeLabel').textContent = `Предпросмотр · ${width} × ${height}`;
+    previewArea.style.cssText = `--preview-padding: ${height / width * 100}%;`;
     previewArea.style.aspectRatio = `${width} / ${height}`;
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
